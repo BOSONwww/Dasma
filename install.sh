@@ -1,14 +1,14 @@
 #!/bin/sh
 # Dasma installer for Arch Linux.
 #
-#   curl -fsSL https://raw.githubusercontent.com/BOSONwww/dasma/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/BOSONwww/Dasma/main/install.sh | sh
 #
 # Or from a clone:  ./install.sh
 # Options: --dry-run   print what would happen, change nothing
 # Env:     DASMA_PREFIX=/some/prefix   install under a prefix (for testing)
 set -eu
 
-REPO="BOSONwww/dasma"
+REPO="BOSONwww/Dasma"
 PREFIX="${DASMA_PREFIX:-/usr}"
 DRY_RUN=0
 [ "${1:-}" = "--dry-run" ] && DRY_RUN=1
@@ -32,10 +32,24 @@ else
     trap 'rm -rf "$TMP"' EXIT
     say "Downloading Dasma from github.com/$REPO ..."
     run curl -fsSL "https://codeload.github.com/$REPO/tar.gz/refs/heads/main" -o "$TMP/dasma.tar.gz"
+    SRC="$TMP/Dasma-main"
     if [ "$DRY_RUN" = 0 ]; then
         tar -xzf "$TMP/dasma.tar.gz" -C "$TMP"
+        # The tarball's top-level directory keeps the repository's exact
+        # case (e.g. "Dasma-main"), so detect it instead of assuming it:
+        # pick the extracted directory that actually contains the source.
+        SRC=""
+        for d in "$TMP"/*/; do
+            if [ -f "${d}dasma/__init__.py" ]; then
+                SRC=${d%/}
+                break
+            fi
+        done
+        if [ -z "$SRC" ]; then
+            say "Downloaded archive did not contain the Dasma source tree."
+            exit 1
+        fi
     fi
-    SRC="$TMP/dasma-main"
 fi
 
 # --- dependencies ----------------------------------------------------------

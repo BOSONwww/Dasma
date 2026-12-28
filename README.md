@@ -11,7 +11,7 @@ A fast, Material You file manager for Arch Linux.
 One command (Arch Linux):
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/BOSONwww/dasma/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/BOSONwww/Dasma/main/install.sh | sh
 ```
 
 The installer checks your system, installs the dependencies with pacman,
@@ -21,7 +21,7 @@ Dasma. Run it again any time to update.
 Manual install from a clone:
 
 ```sh
-git clone https://github.com/BOSONwww/dasma.git
+git clone https://github.com/BOSONwww/Dasma.git
 cd dasma
 ./install.sh
 ```

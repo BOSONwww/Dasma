@@ -4,7 +4,7 @@ pkgver=1.0.0
 pkgrel=1
 pkgdesc="Fast Material You file manager with tabs, split view, Quick Look and search"
 arch=('x86_64')
-url="https://github.com/BOSONwww/dasma"
+url="https://github.com/BOSONwww/Dasma"
 license=('MIT')
 depends=('python' 'python-pyqt6' 'qt6-svg' 'qt6-multimedia')
 optdepends=(
@@ -17,7 +17,7 @@ optdepends=(
   'libreoffice-fresh: presentation previews'
 )
 makedepends=('git' 'gcc' 'curl')
-source=("git+$url.git"
+source=("dasma::git+$url.git"
         "Fredoka.ttf::https://github.com/google/fonts/raw/main/ofl/fredoka/Fredoka%5Bwdth%2Cwght%5D.ttf"
         "Outfit.ttf::https://github.com/google/fonts/raw/main/ofl/outfit/Outfit%5Bwght%5D.ttf"
         "MaterialSymbolsRounded.ttf::https://github.com/google/material-design-icons/raw/master/variablefont/MaterialSymbolsRounded%5BFILL%2CGRAD%2Copsz%2Cwght%5D.ttf")
