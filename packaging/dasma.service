@@ -1,0 +1,12 @@
+[Unit]
+Description=Dasma file manager (hidden in the background, opens instantly)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/dasma --daemon
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

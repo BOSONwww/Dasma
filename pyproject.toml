@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dasma"
+version = "1.0.0"
+description = "A fast, Material You file manager for Arch Linux"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = ["PyQt6"]
+
+[project.scripts]
+dasma = "dasma.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["dasma*"]

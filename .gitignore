@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+*.so
+dasma/_lib/fs_helper
+dasma/fonts/*.ttf
+dasma/fonts/*.otf
+dist/
+build/
+*.pkg.tar.*
+pkg/
+src/
+.muse-github-snapshot-sync.json

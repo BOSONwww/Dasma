@@ -1,0 +1,5 @@
+#!/bin/sh
+# Fewer glibc heaps for the thumbnail threads -> noticeably lower RSS.
+export MALLOC_ARENA_MAX=${MALLOC_ARENA_MAX:-2}
+export PYTHONPATH=/usr/lib/dasma${PYTHONPATH:+:$PYTHONPATH}
+exec python3 -OO -m dasma "$@"
