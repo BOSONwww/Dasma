@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 def test_version():
     import dasma
-    assert dasma.__version__ == "1.0.0"
+    assert dasma.__version__ == "1.0.1"
 
 
 def test_app_id():

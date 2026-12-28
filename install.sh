@@ -84,10 +84,25 @@ download_font() {
     run curl -fsSL "$2" -o "$FONTS_DIR/$1" || say "Font $1 failed to download; system fonts will be used."
 }
 if [ "$DRY_RUN" = 0 ]; then mkdir -p "$FONTS_DIR"; fi
-download_font "Fredoka.ttf" \
-    "https://github.com/google/fonts/raw/main/ofl/fredoka/Fredoka%5Bwdth%2Cwght%5D.ttf"
-download_font "Outfit.ttf" \
-    "https://github.com/google/fonts/raw/main/ofl/outfit/Outfit%5Bwght%5D.ttf"
+# Static weights, NOT the variable fonts: Qt registers only a variable
+# font's default instance (Outfit Thin / Fredoka Light) and ignores the
+# weight axis, which made every label render hairline-thin.
+# Remove variable fonts left by older installs so they cannot shadow these.
+if [ "$DRY_RUN" = 0 ]; then rm -f "$FONTS_DIR/Fredoka.ttf" "$FONTS_DIR/Outfit.ttf"; fi
+download_font "Fredoka-Medium.ttf" \
+    "https://fonts.gstatic.com/s/fredoka/v17/X7nP4b87HvSqjb_WIi2yDCRwoQ_k7367_B-i2yQag0-mac3OwyLMFg.ttf"
+download_font "Fredoka-SemiBold.ttf" \
+    "https://fonts.gstatic.com/s/fredoka/v17/X7nP4b87HvSqjb_WIi2yDCRwoQ_k7367_B-i2yQag0-mac3OLyXMFg.ttf"
+download_font "Fredoka-Bold.ttf" \
+    "https://fonts.gstatic.com/s/fredoka/v17/X7nP4b87HvSqjb_WIi2yDCRwoQ_k7367_B-i2yQag0-mac3OFiXMFg.ttf"
+download_font "Outfit-Light.ttf" \
+    "https://fonts.gstatic.com/s/outfit/v15/QGYyz_MVcBeNP4NjuGObqx1XmO1I4W61C4E.ttf"
+download_font "Outfit-Regular.ttf" \
+    "https://fonts.gstatic.com/s/outfit/v15/QGYyz_MVcBeNP4NjuGObqx1XmO1I4TC1C4E.ttf"
+download_font "Outfit-Medium.ttf" \
+    "https://fonts.gstatic.com/s/outfit/v15/QGYyz_MVcBeNP4NjuGObqx1XmO1I4QK1C4E.ttf"
+download_font "Outfit-SemiBold.ttf" \
+    "https://fonts.gstatic.com/s/outfit/v15/QGYyz_MVcBeNP4NjuGObqx1XmO1I4e6yC4E.ttf"
 download_font "MaterialSymbolsRounded.ttf" \
     "https://github.com/google/material-design-icons/raw/master/variablefont/MaterialSymbolsRounded%5BFILL%2CGRAD%2Copsz%2Cwght%5D.ttf"
 

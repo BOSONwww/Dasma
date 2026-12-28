@@ -457,7 +457,7 @@ def _families(key: str, fallback: list) -> list:
 
 
 @lru_cache(maxsize=128)
-def body_font(px: int, weight: int = 300) -> QFont:
+def body_font(px: int, weight: int = 400) -> QFont:
     """Body text: Outfit (bundled), like Flux.  A theme may override the family."""
     f = QFont()
     f.setFamilies(_families("font_body", ["Outfit", "Inter", "Noto Sans", "DejaVu Sans", "sans-serif"]))
@@ -490,11 +490,11 @@ def code_font(px: int, bold=False) -> QFont:
 def mono_font(px: int, bold=False) -> QFont:
     """Legacy name: this used to be (ab)used as the main UI font.  It is the
     body font now; code that truly wants monospace uses code_font()."""
-    return body_font(px, 500 if bold else 300)
+    return body_font(px, 500 if bold else 400)
 
 
 @lru_cache(maxsize=128)
-def ui_font(px: int, weight: int = 300) -> QFont:
+def ui_font(px: int, weight: int = 400) -> QFont:
     return body_font(px, weight)
 
 
@@ -699,7 +699,7 @@ def wrap_elide(text: str, px: int, width: int, max_lines: int) -> tuple:
     subtitle tags) is elided, and the extension always stays:
     "Chainsaw.Man.S01E04" / "720p….mkv".  RTL names wrap as logical text;
     the painter centres each line, so Persian names stay readable."""
-    font = body_font(px, 500)  # file names: thin Outfit, never chunky (ii-tools type)
+    font = body_font(px, 500)  # file names: Outfit Medium, readable, never chunky
     fm = QFontMetrics(font)
     spans = _wrap_spans(text, font, width)
     lines = [text[a:a + n].strip() for a, n in spans]

@@ -147,11 +147,18 @@ def _load_fonts(app) -> None:
     fonts = Path(__file__).resolve().parent / "fonts"
     if fonts.is_dir():
         for path in sorted(fonts.iterdir()):
+            # Skip the variable Fredoka/Outfit from old installs: Qt
+            # registers only their default Thin/Light instance and
+            # ignores the weight axis, so they shadow the static
+            # weights and make all text hairline-thin.
+            if path.name in ("Fredoka.ttf", "Outfit.ttf"):
+                continue
             if path.suffix.lower() in (".ttf", ".otf"):
                 QFontDatabase.addApplicationFont(str(path))
     body = QFont()
     body.setFamilies(["Outfit", "Inter", "Noto Sans", "DejaVu Sans", "sans-serif"])
     body.setPixelSize(13)
+    body.setWeight(QFont.Weight.Normal)
     app.setFont(body)
 
 

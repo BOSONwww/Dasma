@@ -305,9 +305,9 @@ class SettingsDialog(QDialog):
         QLabel#sAreaTitle {{ color:{c['fg']}; font-family:'{disp}', '{body}', sans-serif;
             font-size:{fs(24)}px; font-weight:600; }}
         QLabel#sSubtitle {{ color:{c['fg_dim']}; font-family:'{body}', sans-serif;
-            font-size:{fs(13)}px; font-weight:300; }}
+            font-size:{fs(13)}px; font-weight:400; }}
         QLabel#sAreaDesc, QLabel#sHint {{ color:{c['fg_dim']}; font-family:'{body}', sans-serif;
-            font-size:{fs(12)}px; font-weight:300; }}
+            font-size:{fs(12)}px; font-weight:400; }}
         QLabel#sGroup {{ color:{c['accent']}; font-family:'{disp}', '{body}', sans-serif;
             font-size:{fs(16)}px; font-weight:600; }}
         QLabel#sTitle {{ color:{c['fg']}; font-family:'{body}', sans-serif;

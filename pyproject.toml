@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dasma"
-version = "1.0.0"
+version = "1.0.1"
 description = "A fast, Material You file manager for Arch Linux"
 readme = "README.md"
 license = { text = "MIT" }
